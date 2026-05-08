@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Your Name — Resume</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;1,9..144,300&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --bg: #0d0d0d;
+      --surface: #161616;
+      --border: #2a2a2a;
+      --text: #e8e4dc;
+      --muted: #888;
+      --accent: #c8f064;
+      --accent2: #64c8f0;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'DM Mono', monospace;
+      font-size: 14px;
+      line-height: 1.7;
+      min-height: 100vh;
+    }
+
+    /* ── NOISE OVERLAY ── */
+    body::before {
+      content: '';
+      position: fixed; inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E");
+      pointer-events: none; z-index: 0; opacity: .5;
+    }
+
+    /* ── LAYOUT ── */
+    .container { max-width: 900px; margin: 0 auto; padding: 0 24px; position: relative; z-index: 1; }
+
+    /* ── NAV ── */
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(13,13,13,.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 0;
+    }
+    nav .inner {
+      max-width: 900px; margin: 0 auto; padding: 0 24px;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .nav-logo { font-family: 'Fraunces', serif; font-size: 20px; color: var(--accent); letter-spacing: -0.5px; }
+    .nav-links { display: flex; gap: 28px; }
+    .nav-links a {
+      color: var(--muted); text-decoration: none; font-size: 12px;
+      letter-spacing: .08em; text-transform: uppercase;
+      transition: color .2s;
+    }
+    .nav-links a:hover { color: var(--accent); }
+
+    /* ── HERO ── */
+    .hero {
+      padding: 100px 0 60px;
+      display: grid; grid-template-columns: 1fr 200px; gap: 48px; align-items: start;
+    }
+    .hero-tag {
+      font-size: 11px; letter-spacing: .15em; text-transform: uppercase;
+      color: var(--accent); margin-bottom: 20px;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .hero-tag::before { content: ''; width: 32px; height: 1px; background: var(--accent); }
+    h1 {
+      font-family: 'Fraunces', serif; font-size: clamp(44px, 8vw, 72px);
+      font-weight: 600; line-height: 1.0; letter-spacing: -2px;
+      color: var(--text); margin-bottom: 24px;
+    }
+    h1 em { color: var(--accent); font-style: italic; }
+    .hero-bio { color: var(--muted); max-width: 480px; line-height: 1.9; margin-bottom: 32px; }
+    .hero-ctas { display: flex; gap: 12px; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 10px 22px; border-radius: 4px; font-family: 'DM Mono', monospace;
+      font-size: 12px; letter-spacing: .06em; text-transform: uppercase;
+      cursor: pointer; text-decoration: none; transition: all .2s;
+      border: 1px solid transparent;
+    }
+    .btn-primary { background: var(--accent); color: #000; }
+    .btn-primary:hover { background: #d6ff70; }
+    .btn-outline { border-color: var(--border); color: var(--muted); }
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* ── PHOTO ── */
+    .photo-frame {
+      position: relative; width: 200px; height: 200px;
+      flex-shrink: 0;
+    }
+    .photo-frame img, .photo-placeholder {
+      width: 100%; height: 100%; object-fit: cover;
+      border-radius: 4px; display: block;
+    }
+    .photo-placeholder {
+      background: var(--surface);
+      border: 2px dashed var(--border);
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      color: var(--muted); font-size: 11px; text-align: center;
+      gap: 8px; cursor: pointer; transition: border-color .2s;
+    }
+    .photo-placeholder:hover { border-color: var(--accent); }
+    .photo-frame::after {
+      content: '';
+      position: absolute; inset: -6px -6px -6px 6px;
+      border: 1px solid var(--border); border-radius: 4px; z-index: -1;
+    }
+
+    /* ── DIVIDER ── */
+    .divider { border: none; border-top: 1px solid var(--border); margin: 60px 0; }
+
+    /* ── SECTION TITLES ── */
+    .section-label {
+      font-size: 11px; letter-spacing: .15em; text-transform: uppercase;
+      color: var(--accent); margin-bottom: 40px;
+      display: flex; align-items: center; gap: 16px;
+    }
+    .section-label::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+
+    /* ── SKILLS ── */
+    .skills-grid { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 48px; }
+    .skill-tag {
+      padding: 6px 14px; border: 1px solid var(--border); border-radius: 2px;
+      font-size: 12px; color: var(--muted); cursor: default;
+      transition: all .2s;
+    }
+    .skill-tag:hover { border-color: var(--accent2); color: var(--accent2); }
+
+    /* ── EXPERIENCE ── */
+    .exp-list { display: flex; flex-direction: column; gap: 0; }
+    .exp-item {
+      border: 1px solid var(--border); border-radius: 4px;
+      overflow: hidden; margin-bottom: 12px;
+      transition: border-color .2s;
+    }
+    .exp-item:hover { border-color: #3a3a3a; }
+    .exp-header {
+      display: flex; justify-content: space-between; align-items: flex-start;
+      padding: 22px 24px; cursor: pointer; gap: 16px;
+      user-select: none;
+    }
+    .exp-left { flex: 1; }
+    .exp-role { font-family: 'Fraunces', serif; font-size: 18px; font-weight: 600; margin-bottom: 4px; }
+    .exp-company { color: var(--accent2); font-size: 12px; letter-spacing: .05em; }
+    .exp-date { font-size: 11px; color: var(--muted); white-space: nowrap; padding-top: 4px; }
+    .exp-toggle {
+      width: 28px; height: 28px; border-radius: 2px;
+      border: 1px solid var(--border); background: transparent;
+      color: var(--muted); font-size: 18px; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0; transition: all .2s; line-height: 1;
+    }
+    .exp-item.open .exp-toggle { background: var(--accent); border-color: var(--accent); color: #000; }
+    .exp-body {
+      max-height: 0; overflow: hidden;
+      transition: max-height .35s ease, padding .35s ease;
+      padding: 0 24px;
+    }
+    .exp-item.open .exp-body { max-height: 800px; padding: 0 24px 24px; }
+    .exp-body ul { padding-left: 18px; color: var(--muted); }
+    .exp-body ul li { margin-bottom: 8px; }
+    .exp-body ul li::marker { color: var(--accent); }
+    .exp-photos { display: flex; gap: 10px; margin-top: 16px; flex-wrap: wrap; }
+    .exp-photo {
+      width: 100px; height: 80px; object-fit: cover;
+      border-radius: 2px; border: 1px solid var(--border);
+    }
+    .exp-photo-placeholder {
+      width: 100px; height: 80px; border-radius: 2px;
+      border: 1px dashed var(--border);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 10px; color: var(--muted); cursor: pointer;
+      transition: border-color .2s; text-align: center; padding: 6px;
+    }
+    .exp-photo-placeholder:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* ── CONTACT ── */
+    .contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+    .contact-card {
+      padding: 20px; border: 1px solid var(--border); border-radius: 4px;
+      text-decoration: none; color: var(--text);
+      transition: all .2s; display: flex; flex-direction: column; gap: 6px;
+    }
+    .contact-card:hover { border-color: var(--accent); background: rgba(200,240,100,.04); }
+    .contact-card .label { font-size: 10px; color: var(--muted); letter-spacing: .1em; text-transform: uppercase; }
+    .contact-card .value { font-family: 'Fraunces', serif; font-size: 16px; }
+
+    /* ── FOOTER ── */
+    footer {
+      padding: 40px 0; text-align: center;
+      border-top: 1px solid var(--border); color: var(--muted);
+      font-size: 11px; margin-top: 80px;
+    }
+
+    /* ── EDIT HINT ── */
+    [data-editable] {
+      outline: none; cursor: text;
+      border-radius: 2px; transition: background .15s;
+    }
+    [data-editable]:focus { background: rgba(200,240,100,.07); }
+    [data-editable]:hover:not(:focus) { background: rgba(255,255,255,.03); }
+
+    /* ── FADE IN ── */
+    .fade-in { opacity: 0; transform: translateY(20px); transition: opacity .5s ease, transform .5s ease; }
+    .fade-in.visible { opacity: 1; transform: none; }
+
+    @media (max-width: 620px) {
+      .hero { grid-template-columns: 1fr; }
+      .photo-frame { width: 120px; height: 120px; }
+      .nav-links { gap: 16px; }
+    }
+
+    /* FILE INPUT (hidden) */
+    .file-input { display: none; }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="inner">
+    <span class="nav-logo" data-editable contenteditable="true">Y.N.</span>
+    <div class="nav-links">
+      <a href="#experience">Experience</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<div class="container">
+
+  <!-- HERO -->
+  <section class="hero fade-in" id="about">
+    <div>
+      <div class="hero-tag">Open to work</div>
+      <h1>Your <em>Name</em><br>Goes Here</h1>
+      <p class="hero-bio" data-editable contenteditable="true">
+        A short, punchy two-line bio about you. Who you are, what you're great at, and what kind of role you're looking for. Keep it human and confident.
+      </p>
+      <div class="hero-ctas">
+        <a href="#contact" class="btn btn-primary">Get in touch</a>
+        <a href="#experience" class="btn btn-outline">View experience ↓</a>
+      </div>
+    </div>
+    <div>
+      <div class="photo-frame">
+        <div class="photo-placeholder" id="mainPhotoPlaceholder" onclick="document.getElementById('mainPhotoInput').click()">
+          <span style="font-size:24px">📷</span>
+          <span>Click to add<br>your photo</span>
+        </div>
+        <img id="mainPhotoImg" src="" alt="Profile photo" style="display:none; border-radius:4px; width:100%; height:200px; object-fit:cover;"/>
+        <input type="file" id="mainPhotoInput" class="file-input" accept="image/*" onchange="loadPhoto(this,'mainPhotoImg','mainPhotoPlaceholder')"/>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider"/>
+
+  <!-- EXPERIENCE -->
+  <section id="experience" class="fade-in">
+    <div class="section-label">Experience</div>
+    <div class="exp-list" id="expList">
+
+      <!-- EXPERIENCE ITEM 1 -->
+      <div class="exp-item">
+        <div class="exp-header" onclick="toggleExp(this)">
+          <div class="exp-left">
+            <div class="exp-role" data-editable contenteditable="true">Job Title</div>
+            <div class="exp-company" data-editable contenteditable="true">Company Name</div>
+          </div>
+          <div class="exp-date" data-editable contenteditable="true">Jan 2023 – Present</div>
+          <button class="exp-toggle">+</button>
+        </div>
+        <div class="exp-body">
+          <ul id="bullets1">
+            <li data-editable contenteditable="true">Describe your key responsibility or achievement here. Be specific and use numbers where possible.</li>
+            <li data-editable contenteditable="true">Another bullet point about something you accomplished or contributed to in this role.</li>
+            <li data-editable contenteditable="true">A third achievement — think: what impact did you have? What would not have happened without you?</li>
+          </ul>
+          <div class="exp-photos">
+            <div class="exp-photo-placeholder" onclick="addPhoto(this)">+ Add<br>photo</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- EXPERIENCE ITEM 2 -->
+      <div class="exp-item">
+        <div class="exp-header" onclick="toggleExp(this)">
+          <div class="exp-left">
+            <div class="exp-role" data-editable contenteditable="true">Previous Job Title</div>
+            <div class="exp-company" data-editable contenteditable="true">Previous Company</div>
+          </div>
+          <div class="exp-date" data-editable contenteditable="true">Jun 2021 – Dec 2022</div>
+          <button class="exp-toggle">+</button>
+        </div>
+        <div class="exp-body">
+          <ul>
+            <li data-editable contenteditable="true">Key achievement or responsibility in this role.</li>
+            <li data-editable contenteditable="true">Another contribution — remember to quantify where possible (e.g. "reduced X by 30%").</li>
+          </ul>
+          <div class="exp-photos">
+            <div class="exp-photo-placeholder" onclick="addPhoto(this)">+ Add<br>photo</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- EXPERIENCE ITEM 3 (Education) -->
+      <div class="exp-item">
+        <div class="exp-header" onclick="toggleExp(this)">
+          <div class="exp-left">
+            <div class="exp-role" data-editable contenteditable="true">Bachelor of ___</div>
+            <div class="exp-company" data-editable contenteditable="true">University Name</div>
+          </div>
+          <div class="exp-date" data-editable contenteditable="true">2018 – 2021</div>
+          <button class="exp-toggle">+</button>
+        </div>
+        <div class="exp-body">
+          <ul>
+            <li data-editable contenteditable="true">Major / specialisation details, GPA if strong.</li>
+            <li data-editable contenteditable="true">Notable project, thesis, club, or award from your studies.</li>
+          </ul>
+          <div class="exp-photos">
+            <div class="exp-photo-placeholder" onclick="addPhoto(this)">+ Add<br>photo</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <button class="btn btn-outline" style="margin-top:8px" onclick="addExperience()">+ Add experience</button>
+  </section>
+
+  <hr class="divider"/>
+
+  <!-- SKILLS -->
+  <section id="skills" class="fade-in">
+    <div class="section-label">Skills</div>
+    <div class="skills-grid" id="skillsGrid">
+      <span class="skill-tag" data-editable contenteditable="true">Skill One</span>
+      <span class="skill-tag" data-editable contenteditable="true">Skill Two</span>
+      <span class="skill-tag" data-editable contenteditable="true">Microsoft Office</span>
+      <span class="skill-tag" data-editable contenteditable="true">Problem Solving</span>
+      <span class="skill-tag" data-editable contenteditable="true">Communication</span>
+      <span class="skill-tag" data-editable contenteditable="true">Teamwork</span>
+    </div>
+    <button class="btn btn-outline" onclick="addSkill()">+ Add skill</button>
+  </section>
+
+  <hr class="divider"/>
+
+  <!-- CONTACT -->
+  <section id="contact" class="fade-in">
+    <div class="section-label">Contact</div>
+    <div class="contact-grid">
+      <a class="contact-card" href="mailto:you@email.com">
+        <span class="label">Email</span>
+        <span class="value" data-editable contenteditable="true">you@email.com</span>
+      </a>
+      <a class="contact-card" href="https://linkedin.com/in/yourprofile" target="_blank">
+        <span class="label">LinkedIn</span>
+        <span class="value" data-editable contenteditable="true">linkedin.com/in/yourprofile</span>
+      </a>
+      <a class="contact-card" href="#">
+        <span class="label">Location</span>
+        <span class="value" data-editable contenteditable="true">Adelaide, SA 🇦🇺</span>
+      </a>
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  <span data-editable contenteditable="true">© 2026 Your Name</span> — Built with HTML
+</footer>
+
+<script>
+  /* ── ACCORDION ── */
+  function toggleExp(header) {
+    const item = header.closest('.exp-item');
+    const isOpen = item.classList.contains('open');
+    item.classList.toggle('open', !isOpen);
+    header.querySelector('.exp-toggle').textContent = isOpen ? '+' : '−';
+  }
+
+  /* ── PHOTO UPLOAD (hero) ── */
+  function loadPhoto(input, imgId, placeholderId) {
+    const file = input.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = e => {
+      const img = document.getElementById(imgId);
+      const ph = document.getElementById(placeholderId);
+      img.src = e.target.result;
+      img.style.display = 'block';
+      ph.style.display = 'none';
+    };
+    reader.readAsDataURL(file);
+  }
+
+  /* ── PHOTO UPLOAD (experience) ── */
+  function addPhoto(placeholder) {
+    const input = document.createElement('input');
+    input.type = 'file'; input.accept = 'image/*';
+    input.onchange = e => {
+      const file = e.target.files[0]; if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        const img = document.createElement('img');
+        img.src = ev.target.result;
+        img.className = 'exp-photo';
+        img.title = 'Click to remove';
+        img.onclick = () => img.remove();
+        placeholder.parentNode.insertBefore(img, placeholder);
+      };
+      reader.readAsDataURL(file);
+    };
+    input.click();
+  }
+
+  /* ── ADD EXPERIENCE ── */
+  function addExperience() {
+    const html = `
+    <div class="exp-item">
+      <div class="exp-header" onclick="toggleExp(this)">
+        <div class="exp-left">
+          <div class="exp-role" data-editable contenteditable="true">New Role</div>
+          <div class="exp-company" data-editable contenteditable="true">Company</div>
+        </div>
+        <div class="exp-date" data-editable contenteditable="true">Month Year – Present</div>
+        <button class="exp-toggle">+</button>
+      </div>
+      <div class="exp-body">
+        <ul>
+          <li data-editable contenteditable="true">Click to edit this bullet point.</li>
+        </ul>
+        <div class="exp-photos">
+          <div class="exp-photo-placeholder" onclick="addPhoto(this)">+ Add<br>photo</div>
+        </div>
+      </div>
+    </div>`;
+    document.getElementById('expList').insertAdjacentHTML('beforeend', html);
+  }
+
+  /* ── ADD SKILL ── */
+  function addSkill() {
+    const tag = document.createElement('span');
+    tag.className = 'skill-tag';
+    tag.setAttribute('data-editable', '');
+    tag.setAttribute('contenteditable', 'true');
+    tag.textContent = 'New Skill';
+    document.getElementById('skillsGrid').appendChild(tag);
+    setTimeout(() => { tag.focus(); document.execCommand('selectAll', false, null); }, 50);
+  }
+
+  /* ── FADE IN ON SCROLL ── */
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
